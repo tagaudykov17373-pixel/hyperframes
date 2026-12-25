@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Даша Севастопольская — ангел милосердия</title>
+<style>
+@font-face{font-family:FilmSerif;src:url('assets/fonts/serif.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:FilmSans;src:url('assets/fonts/sans.ttf') format('truetype');font-weight:400;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#131516}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#131516;color:#f5eee2;font-family:FilmSans,sans-serif}
+video,.still{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;overflow:hidden;z-index:1}
+.still img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+#finishShade,#titleShade,#edgeShade{position:absolute;inset:0;pointer-events:none;z-index:5}
+#edgeShade{background:radial-gradient(ellipse at 50% 47%,transparent 53%,rgba(12,10,8,.23) 100%);opacity:.56}
+#titleShade{background:linear-gradient(180deg,transparent 58%,rgba(11,10,9,.14) 68%,rgba(11,10,9,.73) 91%,rgba(11,10,9,.84) 100%)}
+#finishShade{background:linear-gradient(180deg,transparent 34%,rgba(13,13,12,.12) 48%,rgba(12,11,10,.79) 82%,rgba(12,11,10,.93) 100%);opacity:0}
+.overlay{position:absolute;inset:0;z-index:8;pointer-events:none}
+.textwrap{position:absolute;left:122px;right:122px;bottom:308px;opacity:0;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.kicker{font-family:FilmSans,sans-serif;font-size:26px;letter-spacing:5.5px;text-transform:uppercase;line-height:1.35;color:#e5cda8;margin:0 0 25px}
+.heading{font-family:FilmSerif,serif;font-size:84px;line-height:1.09;letter-spacing:-1.6px;font-weight:400;margin:0;color:#fff4e2}
+.short .heading{font-size:66px;line-height:1.18;letter-spacing:-1px}
+.line{width:78px;height:2px;background:#d3b88a;margin:24px 0 23px;transform-origin:left center}
+.sub{font-size:32px;line-height:1.33;letter-spacing:.3px;color:#f1e4d1;margin:0}
+#finalTitle .heading{font-size:79px;line-height:1.03;letter-spacing:-1.8px}
+#finalTitle .textwrap{bottom:291px}
+#finalTitle .sub{font-size:32px;letter-spacing:2px;text-transform:uppercase}
+#finalTitle .kicker{font-size:23px;letter-spacing:4.7px}
+#fade{position:absolute;inset:0;background:#100f0e;z-index:12;opacity:0;pointer-events:none}
+</style>
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920" data-fps="30">
+<!-- Primary source clips and editorial detail inserts. Each clip occupies its own exact slot. -->
+<video id="siegeV" class="clip" data-start="0" data-duration="3.3" data-track-index="1" data-media-start="0.13" src="assets/siege.mp4" muted playsinline></video>
+<div id="siegeS" class="clip still" data-start="3.3" data-duration="0.7" data-track-index="1" data-track-kind="graphics"><img id="siegeI" src="assets/siege.jpg" alt="Панорама города"></div>
+<video id="portraitV" class="clip" data-start="4" data-duration="3.25" data-track-index="1" data-media-start="0.22" src="assets/portrait.mp4" muted playsinline></video>
+<div id="portraitS" class="clip still" data-start="7.25" data-duration="0.75" data-track-index="1" data-track-kind="graphics"><img id="portraitI" src="assets/portrait.jpg" alt="Портрет Даши"></div>
+<video id="marketV" class="clip" data-start="8" data-duration="3.15" data-track-index="1" data-media-start="0.18" src="assets/market.mp4" muted playsinline></video>
+<div id="marketS" class="clip still" data-start="11.15" data-duration="0.85" data-track-index="1" data-track-kind="graphics"><img id="marketI" src="assets/market.jpg" alt="Руки, сундук и монеты"></div>
+<video id="suppliesV" class="clip" data-start="12" data-duration="3.2" data-track-index="1" data-media-start="0.12" src="assets/supplies.mp4" muted playsinline></video>
+<div id="suppliesS" class="clip still" data-start="15.2" data-duration="0.8" data-track-index="1" data-track-kind="graphics"><img id="suppliesI" src="assets/supplies.jpg" alt="Перевязочные материалы"></div>
+<video id="fieldV" class="clip" data-start="16" data-duration="3.4" data-track-index="1" data-media-start="0.28" src="assets/field.mp4" muted playsinline></video>
+<div id="fieldS" class="clip still" data-start="19.4" data-duration="0.8" data-track-index="1" data-track-kind="graphics"><img id="fieldI" src="assets/field.jpg" alt="Повозка на поле"></div>
+<video id="careV" class="clip" data-start="20.2" data-duration="5" data-track-index="1" src="assets/care.mp4" muted playsinline></video>
+<video id="recognitionV" class="clip" data-start="25.2" data-duration="2.8" data-track-index="1" data-media-start="0.5" src="assets/recognition.mp4" muted playsinline></video>
+<div id="recognitionS" class="clip still" data-start="28" data-duration="0.8" data-track-index="1" data-track-kind="graphics"><img id="recognitionI" src="assets/recognition.jpg" alt="Признание"></div>
+<video id="medalV" class="clip" data-start="28.8" data-duration="3.4" data-track-index="1" data-media-start="0.52" src="assets/medal.mp4" muted playsinline></video>
+<div id="medalS" class="clip still" data-start="32.2" data-duration="2.8" data-track-index="1" data-track-kind="graphics"><img id="medalI" src="assets/medal.jpg" alt="Медаль"></div>
+<div id="edgeShade" class="clip" data-start="0" data-duration="35" data-track-index="2" data-track-kind="graphics"></div>
+<div id="titleShade" class="clip" data-start="0" data-duration="32.2" data-track-index="3" data-track-kind="graphics" style="opacity:0"><div></div></div>
+<div id="finishShade" class="clip" data-start="32.2" data-duration="2.8" data-track-index="3" data-track-kind="graphics"></div>
+<div id="opening" class="clip overlay" data-start="0" data-duration="3.3" data-track-index="4" data-track-kind="graphics"><div id="openText" class="textwrap"><p class="kicker">Крымская война</p><h1 class="heading">Севастополь</h1><div id="openLine" class="line"></div><p class="sub">1854 год</p></div></div>
+<div id="choice" class="clip overlay short" data-start="8.25" data-duration="2.9" data-track-index="4" data-track-kind="graphics"><div id="choiceText" class="textwrap"><p class="kicker">Не пройти мимо</p><h2 class="heading">Она продала<br>своё имущество.</h2></div></div>
+<div id="mission" class="clip overlay short" data-start="16.15" data-duration="3.25" data-track-index="4" data-track-kind="graphics"><div id="missionText" class="textwrap"><p class="kicker">Смелость и сострадание</p><h2 class="heading">Чтобы помочь<br>раненым.</h2></div></div>
+<div id="finalTitle" class="clip overlay" data-start="32.2" data-duration="2.8" data-track-index="4" data-track-kind="graphics"><div id="finalText" class="textwrap"><p class="kicker">История милосердия</p><h1 class="heading">Даша<br>Севастопольская</h1><div id="finalLine" class="line"></div><p class="sub">Ангел милосердия</p></div></div>
+<div id="fade" class="clip" data-start="0" data-duration="35" data-track-index="5" data-track-kind="graphics"><div></div></div>
+<audio id="soundtrack" class="clip" data-start="0" data-duration="35" data-track-index="6" data-volume="1" src="assets/score.wav"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+// Ken Burns insert shots: high-resolution visual details, independent of the video layers.
+const inserts=[['#siegeI',3.3,.7,1.17,1.22,'52% 55%'],['#portraitI',7.25,.75,1.25,1.29,'51% 42%'],['#marketI',11.15,.85,1.57,1.65,'58% 81%'],['#suppliesI',15.2,.8,1.50,1.58,'59% 77%'],['#fieldI',19.4,.8,1.04,1.095,'51% 66%'],['#recognitionI',28,.8,1.11,1.16,'51% 51%'],['#medalI',32.2,2.8,1.03,1.075,'52% 46%']];
+for(const [id,s,d,a,b,o] of inserts){tl.set(id,{transformOrigin:o},0);tl.fromTo(id,{scale:a},{scale:b,duration:d,ease:'sine.inOut',immediateRender:false},s);}
+// Deliberate, restrained titling with cinematic negative space and a short fade, no slide cards.
+function reveal(id,s,e,dy=27){tl.fromTo(id,{opacity:0,y:dy},{opacity:1,y:0,duration:.48,ease:'power2.out',immediateRender:false},s);if(e<35)tl.to(id,{opacity:0,y:-12,duration:.30,ease:'sine.in'},e-.30);}
+reveal('#openText',.46,3.17);tl.fromTo('#openLine',{scaleX:0},{scaleX:1,duration:.65,ease:'power2.out'},.63);
+reveal('#choiceText',8.44,11.02);reveal('#missionText',16.43,19.28);
+reveal('#finalText',32.37,35,22);tl.fromTo('#finalLine',{scaleX:0},{scaleX:1,duration:.65,ease:'power2.out',immediateRender:false},32.56);
+for(const [s,e] of [[.25,3.29],[8.2,11.13],[16.15,19.39]]){tl.to('#titleShade',{opacity:1,duration:.28,ease:'sine.inOut'},s);tl.to('#titleShade',{opacity:0,duration:.28,ease:'sine.inOut'},e-.28);}
+tl.fromTo('#finishShade',{opacity:0},{opacity:1,duration:.34,ease:'sine.out',immediateRender:false},32.2);
+// A soft opening and a subtle chapter boundary. The remainder uses clean motivated cuts.
+tl.fromTo('#fade',{opacity:1},{opacity:0,duration:.64,ease:'sine.out'},0);
+for(const s of [4,20.2,28.8]){tl.to('#fade',{opacity:.32,duration:.10,ease:'sine.in'},s-.10);tl.to('#fade',{opacity:0,duration:.20,ease:'sine.out'},s);}
+tl.to('#fade',{opacity:1,duration:.45,ease:'sine.in'},34.55);
+window.__timelines.main=tl;
+</script>
+</body>
+</html>
