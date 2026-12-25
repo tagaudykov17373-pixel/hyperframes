@@ -1,0 +1,40 @@
+name: Russian neural voice assets
+on:
+  push:
+    branches: [video-studio/dasha-voice]
+    paths: ['.github/workflows/dasha-voice.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch openly licensed Silero model
+        run: |
+          curl -fL --retry 2 --max-time 180 https://models.silero.ai/models/tts/ru/v5_cis_base.pt -o "$RUNNER_TEMP/silero.pt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: silero-cis-base
+          path: ${{ runner.temp }}/silero.pt
+          compression-level: 0
+          retention-days: 1
+  piper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Piper and download Russian voice
+        run: |
+          pip install piper-tts
+          mkdir -p "$RUNNER_TEMP/piper"
+          cd "$RUNNER_TEMP/piper"
+          python -m piper.download_voices ru_RU-irina-medium
+          echo 'Тысяча восемьсот пятьдесят четвёртый год. Севастополь охвачен войной.' | python -m piper -m ru_RU-irina-medium.onnx -f sample.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piper-voice-test
+          path: ${{ runner.temp }}/piper/sample.wav
+          retention-days: 1
