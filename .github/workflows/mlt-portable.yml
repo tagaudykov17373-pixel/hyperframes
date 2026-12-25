@@ -1,0 +1,23 @@
+name: MLT portable cinema renderer
+on:
+  push:
+    branches: [video-studio/mlt-cinema-test]
+    paths: ['.github/workflows/mlt-portable.yml']
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download Debian 13 MLT and runtime dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/mlt"
+          docker run --rm -v "$RUNNER_TEMP/mlt:/out" debian:trixie bash -ec 'apt-get update -qq; apt-get -y --download-only --no-install-recommends install melt; cp /var/cache/apt/archives/*.deb /out/'
+          tar -cf "$RUNNER_TEMP/mlt-runtime.tar" -C "$RUNNER_TEMP/mlt" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlt-debian13-runtime
+          path: ${{ runner.temp }}/mlt-runtime.tar
+          compression-level: 0
+          retention-days: 1
