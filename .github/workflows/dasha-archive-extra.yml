@@ -1,0 +1,20 @@
+name: Retrieve additional archival material
+on:
+  push:
+    branches: [video-studio/dasha-archive]
+    paths: ['.github/workflows/dasha-archive-extra.yml']
+permissions:
+  contents: read
+jobs:
+  archives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 video-studio/dasha-archive/extra.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extra-historical-archives
+          path: archive_sources/
+          if-no-files-found: error
+          retention-days: 7
