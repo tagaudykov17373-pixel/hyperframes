@@ -1,0 +1,30 @@
+name: HyperFrames portable renderer
+on:
+  push:
+    branches: [video-studio/hyperframes-smoke-test]
+    paths: ['.github/workflows/hyperframes-portable.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+      - run: |
+          mkdir -p "$RUNNER_TEMP/hf"
+          npm install --prefix "$RUNNER_TEMP/hf" --no-audit --no-fund hyperframes@0.10.71 gsap@3.14.2
+          "$RUNNER_TEMP/hf/node_modules/.bin/hyperframes" --version
+          tar -czf "$RUNNER_TEMP/hyperframes-linux.tar.gz" -C "$RUNNER_TEMP" hf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-linux-portable
+          path: ${{ runner.temp }}/hyperframes-linux.tar.gz
+          compression-level: 0
+          retention-days: 1
