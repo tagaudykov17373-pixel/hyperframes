@@ -1,0 +1,21 @@
+name: Recut - historical motion source inspection
+on:
+  push:
+    branches: [video-studio/stronger-than-war-recut]
+    paths: ['.github/workflows/stronger-war-recut.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: python3 video-studio/stronger-war-recut/download.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-motion-source
+          path: source/
+          retention-days: 7
+          if-no-files-found: error
