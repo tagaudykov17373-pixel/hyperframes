@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Даша Севастопольская — не пройти мимо</title>
+<style>
+@font-face{font-family:ArchiveDisplay;src:url('assets/fonts/display.ttf') format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:ArchiveNarrow;src:url('assets/fonts/condensed.ttf') format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:ArchiveMono;src:url('assets/fonts/mono.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:ArchiveItalic;src:url('assets/fonts/italic.ttf') format('truetype');font-weight:400;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;background:#1a1b19;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1a1b19;color:#f5eddb;font-family:ArchiveNarrow,sans-serif;isolation:isolate}
+video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:1;transform-origin:50% 50%}
+.layer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.paper{position:absolute;background:#e8dfcb;color:#282623;overflow:hidden}
+.paper::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url('assets/grain.png');opacity:.24;mix-blend-mode:multiply}
+.ink{position:absolute;background:#211e1a;color:#eee5d2;overflow:hidden}
+.burgundy{background:#742b27;color:#f3e8d2}
+.ink::after{content:'';position:absolute;inset:0;background-image:url('assets/grain.png');opacity:.12;mix-blend-mode:screen;pointer-events:none}
+.mono{font:400 27px/1.26 ArchiveMono,monospace;letter-spacing:2px;text-transform:uppercase;margin:0}
+.eyebrow{font:400 24px/1.3 ArchiveMono,monospace;letter-spacing:2.5px;text-transform:uppercase;margin:0}
+.display{font:700 86px/1.04 ArchiveDisplay,serif;letter-spacing:-3px;margin:0}
+.italic{font:400 60px/1.12 ArchiveItalic,serif;letter-spacing:-1px;margin:0}
+.big{font:700 160px/.84 ArchiveNarrow,sans-serif;letter-spacing:-4px;margin:0}
+.red{color:#8f3329}.cream{color:#f3e8d2}.dark{color:#252321}
+.hairline{height:2px;background:currentColor;opacity:.76;transform-origin:left center}
+.stroke{width:3px;background:#9c4a3b;transform-origin:center top}
+.shadeTop{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,14,.62),transparent 42%);z-index:0}
+.shadeBottom{position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,17,14,.72),transparent 40%);z-index:0}
+#vignette{z-index:2;background:radial-gradient(ellipse at 50% 47%,transparent 56%,rgba(12,10,8,.28) 100%);opacity:.65}
+#filmGrain{z-index:3;opacity:.085;background:url('assets/grain.png');mix-blend-mode:multiply}
+#openTop{left:0;right:0;top:0;height:530px;padding:64px 76px 0}
+#openTop .mono{margin-top:5px;color:#403b32}
+#openYear{position:absolute;left:72px;top:115px;font:700 330px/.84 ArchiveNarrow,sans-serif;letter-spacing:-13px;color:#292522}
+#openYear span{display:inline-block}
+#openRule{position:absolute;left:78px;right:78px;bottom:40px;background:#8f3329;height:5px;transform-origin:left}
+#openBottom{left:0;right:0;bottom:0;height:295px;padding:44px 76px 70px}
+#openBottom h1{font-size:82px;letter-spacing:-2px;white-space:nowrap}
+#openBottom .mono{margin-top:18px;color:#742b27}
+#openTiny{position:absolute;left:76px;top:125px;color:#f4e9d8;opacity:0;text-shadow:0 2px 6px #000}
+#openTiny h2{font-size:72px;letter-spacing:-2px;line-height:1.04;margin:16px 0 0;font-family:ArchiveDisplay}
+#portraitRail{left:0;top:0;bottom:0;width:276px;border-right:6px solid #8e3b2e}
+#portraitRail .vertical{position:absolute;left:22px;top:810px;width:860px;transform-origin:0 0;transform:rotate(-90deg);font:700 200px/.8 ArchiveNarrow,sans-serif;letter-spacing:1px;color:#302b24}
+#portraitRail .mono{position:absolute;bottom:185px;left:43px;letter-spacing:1px;font-size:26px}
+#portraitIntro{position:absolute;left:82px;right:75px;bottom:215px;opacity:0;text-shadow:0 4px 12px #171713}
+#portraitIntro .display{font-size:91px;line-height:1.12}
+#portraitIntro .hairline{width:112px;margin-bottom:26px;color:#ddb88d}
+#portraitIntro .eyebrow{margin-bottom:20px;color:#eed8b7}
+#marketTop{left:0;top:0;right:0;height:405px;padding:80px 76px 30px}
+#marketTop .eyebrow{color:#742b27}
+#marketTop .display{font-size:93px;margin-top:24px}
+#marketBottom{left:0;right:0;bottom:0;height:333px;padding:30px 76px 70px}
+#marketBottom .big{font-size:115px;line-height:.9;letter-spacing:-2px}
+#marketBottom .mono{margin-top:18px;font-size:24px}
+#marketCount{position:absolute;right:70px;top:456px;color:#f6e8d0;text-shadow:0 2px 8px #111;font:400 30px ArchiveMono;opacity:0}
+#marketDetailTop{left:0;top:0;right:0;height:350px;padding:70px 78px 40px}
+#marketDetailTop .big{font-size:154px;letter-spacing:-3px;margin-top:15px}
+#marketDetailBottom{bottom:0;left:0;right:0;height:270px;padding:38px 78px}
+#marketDetailBottom .display{font-size:60px}
+#supplyPaper{left:0;top:0;bottom:0;width:420px;padding:120px 53px 120px;border-right:3px solid #8e332c}
+#supplyPaper .mono{color:#742b27;font-size:24px}
+#supplyTitle{font-size:118px;line-height:.91;letter-spacing:-2px;margin-top:85px}
+#supplyDraw{position:absolute;left:47px;top:730px;width:322px;height:300px}
+#supplyLabels{position:absolute;left:48px;right:45px;bottom:244px;font-size:38px;line-height:1.14;color:#302b24}
+#supplyLabels .hairline{margin:15px 0 22px;width:100%;color:#87372e}
+#supplyLabels p{margin:0 0 15px}
+#supplyEdge{position:absolute;right:43px;top:92px;bottom:130px;width:2px;background:#e9dfca;opacity:.5}
+#supplyNote{position:absolute;right:70px;bottom:145px;color:#f6edda;text-shadow:0 2px 8px #161413;font-size:22px;text-align:right;max-width:510px}
+#fieldTitle{position:absolute;left:70px;right:60px;top:132px;color:#f4ecda;text-shadow:0 2px 16px #232b29}
+#fieldTitle .big{font-size:230px;line-height:.86;letter-spacing:-6px}
+#fieldTitle .line2{font-size:100px;line-height:.86;letter-spacing:-2px;margin-top:18px}
+#fieldTitle .eyebrow{margin:0 0 26px;color:#f1ddbd}
+#fieldTitle .hairline{height:7px;background:#a84231;width:220px;margin:32px 0 0}
+#fieldFoot{position:absolute;left:75px;right:75px;bottom:168px;display:flex;align-items:end;justify-content:space-between;text-shadow:0 1px 5px #111}
+#fieldFoot .mono{font-size:23px}
+#fieldFoot .hairline{width:240px;color:#e4d7bb;margin-bottom:11px}
+#montTop{left:0;top:0;right:0;height:430px;padding:82px 75px 30px}
+#montTop .big{font-size:167px;line-height:.88;letter-spacing:-3px;margin-top:26px}
+#montBottom{left:0;right:0;bottom:0;height:350px;padding:40px 76px}
+#montBottom .display{font-size:75px;letter-spacing:-1px;line-height:1.08}
+#mont2Top{left:0;top:0;right:0;height:395px;padding:65px 76px 38px}
+#mont2Top .big{font-size:172px;line-height:.88;letter-spacing:-5px}
+#mont2Bottom{left:0;right:0;bottom:0;height:300px;padding:38px 75px}
+#mont2Bottom .big{font-size:127px;line-height:.9;letter-spacing:-2px}
+#recognitionTitle{position:absolute;left:68px;right:68px;top:145px;color:#f3e6cf;text-shadow:0 3px 14px #2c241b}
+#recognitionTitle .big{font-size:151px;letter-spacing:-4px;line-height:.88}
+#recognitionTitle .italic{font-size:65px;margin-top:20px}
+#recognitionTitle .hairline{width:190px;height:5px;background:#e5c4a2;margin-top:26px}
+#recognitionBracket{position:absolute;inset:105px 58px 128px;border:2px solid rgba(239,227,205,.36);border-top:0;border-bottom:0;opacity:.8}
+#recognitionNo{position:absolute;bottom:160px;left:78px;font-size:26px;text-shadow:0 1px 6px #000}
+#medalTitle{position:absolute;left:76px;right:75px;top:125px;color:#f5e8d2;text-shadow:0 3px 10px #30251f}
+#medalTitle .mono{font-size:24px;margin-bottom:18px}
+#medalFooter{position:absolute;bottom:150px;left:70px;right:70px;color:#f4e7d0;text-shadow:0 3px 10px #161311}
+#medalFooter .display{font-size:91px;line-height:1.04}
+#medalFooter .hairline{width:80px;height:4px;background:#d3b58a;margin:22px 0}
+#medalFooter .mono{font-size:25px}
+#medalSeal{position:absolute;right:65px;bottom:171px;width:140px;height:140px;opacity:0}
+#endingBand{left:0;right:0;bottom:0;height:850px;padding:75px 76px 160px;transform-origin:center bottom}
+#endKicker{font-size:24px;letter-spacing:2.8px;color:#e9c8a9;margin-bottom:37px}
+#endName{font:700 232px/.81 ArchiveNarrow,sans-serif;letter-spacing:-5px;margin:0}
+#endSurname{font:700 103px/.9 ArchiveNarrow,sans-serif;letter-spacing:-2px;margin:21px 0 0}
+#endLine{height:4px;width:100%;background:#c9a989;transform-origin:left;margin:32px 0 29px}
+#endSub{font:400 68px/1.1 ArchiveItalic,serif;margin:0;color:#f1e4ce}
+#endTop{position:absolute;left:78px;right:78px;top:110px;display:flex;justify-content:space-between;color:#f4e7ce;text-shadow:0 1px 6px #171713}
+#endTop .mono{font-size:23px}
+#wipePaper,#wipeInk{position:absolute;inset:0;pointer-events:none;z-index:50;transform:translateX(-100%)}
+#wipePaper{background:#e8dfcb}#wipeInk{background:#742b27;z-index:51}
+#finalFade{background:#161411;z-index:60;opacity:0}
+</style>
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920" data-fps="30">
+<!-- 11 moving shots, all drawn from the seven unedited source clips. -->
+<video id="s1" class="clip" data-start="0" data-duration="3.7" data-media-start="0.25" data-track-index="1" src="assets/siege.mp4" muted playsinline></video>
+<video id="s2" class="clip" data-start="3.7" data-duration="3.8" data-media-start="0.45" data-track-index="1" src="assets/portrait.mp4" muted playsinline></video>
+<video id="s3" class="clip" data-start="7.5" data-duration="2.9" data-media-start="0.15" data-track-index="1" src="assets/market.mp4" muted playsinline></video>
+<video id="s4" class="clip" data-start="10.4" data-duration="2" data-media-start="3.05" data-track-index="1" src="assets/market.mp4" muted playsinline></video>
+<video id="s5" class="clip" data-start="12.4" data-duration="4.1" data-media-start="0.5" data-track-index="1" src="assets/supplies.mp4" muted playsinline></video>
+<video id="s6" class="clip" data-start="16.5" data-duration="4.4" data-media-start="0.4" data-track-index="1" src="assets/field.mp4" muted playsinline></video>
+<video id="s7" class="clip" data-start="20.9" data-duration="1.2" data-media-start="0.05" data-track-index="1" src="assets/supplies.mp4" muted playsinline></video>
+<video id="s8" class="clip" data-start="22.1" data-duration="1.3" data-media-start="0.05" data-track-index="1" src="assets/field.mp4" muted playsinline></video>
+<video id="s9" class="clip" data-start="23.4" data-duration="4.5" data-media-start="0.4" data-track-index="1" src="assets/recognition.mp4" muted playsinline></video>
+<video id="s10" class="clip" data-start="27.9" data-duration="4.5" data-media-start="0.4" data-track-index="1" src="assets/medal.mp4" muted playsinline></video>
+<video id="s11" class="clip" data-start="32.4" data-duration="2.6" data-media-start="2.55" data-track-index="1" src="assets/portrait.mp4" muted playsinline></video>
+<div id="vignette" class="clip layer" data-start="0" data-duration="35" data-track-index="2" data-track-kind="graphics"></div>
+<div id="filmGrain" class="clip layer" data-start="0" data-duration="35" data-track-index="3" data-track-kind="graphics"></div>
+<!-- Kinetic Type + Warm Grain: title page becomes a live establishing shot. -->
+<div id="open" class="clip layer" data-start="0" data-duration="3.7" data-track-index="4" data-track-kind="graphics">
+<div id="openTop" class="paper"><p class="mono">История милосердия</p><div id="openYear"><span>1</span><span>8</span><span>5</span><span>4</span></div><div id="openRule"></div></div>
+<div id="openBottom" class="paper"><h1 class="display">Севастополь</h1><p class="mono">Крымская война</p></div>
+<div id="openTiny"><p class="mono">1854 · Крымская война</p><h2>Севастополь</h2></div>
+</div>
+<!-- Typography as an editorial framing device, then full live portrait. -->
+<div id="portrait" class="clip layer" data-start="3.7" data-duration="3.8" data-track-index="4" data-track-kind="graphics">
+<div id="portraitRail" class="paper"><div class="vertical">ДАША</div><p class="mono">01<br>ВЫБОР</p></div>
+<div id="portraitShade" class="shadeBottom" style="opacity:0"></div>
+<div id="portraitIntro"><p class="eyebrow">История одного выбора</p><div class="hairline"></div><h2 class="display">Она могла<br>остаться в стороне.</h2></div>
+</div>
+<!-- Vignelli-inspired grid: editorial type, live picture, dynamic crop. -->
+<div id="market" class="clip layer" data-start="7.5" data-duration="2.9" data-track-index="4" data-track-kind="graphics">
+<div id="marketTop" class="paper"><p class="eyebrow">01 / Выбор</p><h2 class="display">Но она решила</h2></div>
+<div id="marketBottom" class="paper burgundy"><h2 class="big">НЕ ПРОЙТИ<br>МИМО.</h2><p class="mono">Цена решения</p></div>
+<p id="marketCount">01 / 02</p>
+</div>
+<div id="marketDetail" class="clip layer" data-start="10.4" data-duration="2" data-track-index="4" data-track-kind="graphics">
+<div id="marketDetailTop" class="ink"><p class="eyebrow" style="color:#d8b799">Свой первый шаг</p><h2 class="big cream">ПРОДАЛА</h2></div>
+<div id="marketDetailBottom" class="paper"><h2 class="display">Своё имущество.</h2><div class="hairline" style="color:#8e332c;width:110px;margin-top:22px"></div></div>
+</div>
+<!-- A live documentary panel and a bespoke animated line drawing. -->
+<div id="supply" class="clip layer" data-start="12.4" data-duration="4.1" data-track-index="4" data-track-kind="graphics">
+<div id="supplyPaper" class="paper"><p class="mono">02 / Дело</p><h2 id="supplyTitle" class="big dark">НЕ ДЛЯ<br><span class="red">СЕБЯ.</span></h2>
+<svg id="supplyDraw" viewBox="0 0 330 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#66584a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g id="bandageArt"><ellipse cx="109" cy="116" rx="65" ry="65"/><ellipse cx="109" cy="116" rx="41" ry="41"/><ellipse cx="109" cy="116" rx="18" ry="18"/><path d="M109 51 L222 75 Q280 91 279 150 Q278 208 222 221 L109 181"/><path d="M178 83 Q215 117 197 160 M206 91 Q238 120 221 173 M233 103 Q260 129 244 187"/><path d="M116 181 L121 224 L257 260 L280 216 L221 201"/><path d="M125 204 L261 239"/></g><path id="drawRule" d="M24 276 H302" stroke="#8f3329" stroke-width="4"/></svg>
+<div id="supplyLabels"><p>Повозка</p><div class="hairline"></div><p>Перевязочные<br>материалы</p><div class="hairline"></div><p class="red">Помощь раненым</p></div>
+</div><div id="supplyEdge"></div><p id="supplyNote" class="eyebrow">Милосердие начинается<br>с действия.</p>
+</div>
+<div id="field" class="clip layer" data-start="16.5" data-duration="4.4" data-track-index="4" data-track-kind="graphics">
+<div id="fieldShade" class="shadeTop"></div><div id="fieldTitle"><p class="eyebrow">03 / Путь</p><h2 id="fieldWord" class="big">ТУДА,</h2><h2 id="fieldWords" class="big line2">ГДЕ НУЖНА<br>ПОМОЩЬ.</h2><div id="fieldRule" class="hairline"></div></div>
+<div id="fieldFoot"><p class="mono">СЕВАСТОПОЛЬ<br>1854</p><div class="hairline"></div></div>
+</div>
+<!-- Fast kinetic interlude: live footage never stops. -->
+<div id="mont" class="clip layer" data-start="20.9" data-duration="1.2" data-track-index="4" data-track-kind="graphics">
+<div id="montTop" class="paper"><p class="eyebrow red">Действие</p><h2 class="big dark">ПОМОГАТЬ.</h2></div><div id="montBottom" class="ink"><h2 class="display">Там, где страшно.</h2></div>
+</div>
+<div id="mont2" class="clip layer" data-start="22.1" data-duration="1.3" data-track-index="4" data-track-kind="graphics"><div id="mont2Top" class="ink burgundy"><p class="eyebrow">Не отступать</p><h2 class="big" style="margin-top:28px">НЕ</h2></div><div id="mont2Bottom" class="paper"><h2 class="big dark">ОСТАВЛЯТЬ.</h2></div></div>
+<div id="recognition" class="clip layer" data-start="23.4" data-duration="4.5" data-track-index="4" data-track-kind="graphics">
+<div id="recShade" class="shadeTop"></div><div id="recognitionBracket"></div><div id="recognitionTitle"><h2 class="big">МИЛОСЕРДИЕ</h2><p class="italic">сильнее страха.</p><div id="recognitionRule" class="hairline"></div></div><p id="recognitionNo" class="mono">04 / ПРИЗНАНИЕ</p>
+</div>
+<div id="medal" class="clip layer" data-start="27.9" data-duration="4.5" data-track-index="4" data-track-kind="graphics"><div id="medalShade" class="shadeBottom"></div><div id="medalTitle"><p class="mono">Память о подвиге</p><div class="hairline" style="width:108px"></div></div><div id="medalFooter"><h2 class="display">«За усердие»</h2><div id="medalRule" class="hairline"></div><p class="mono">Сила сострадания</p></div><svg id="medalSeal" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="none" stroke="#dfc49b" stroke-width="2"/><circle cx="75" cy="75" r="60" fill="none" stroke="#dfc49b" stroke-width="1" stroke-dasharray="3 4"/><path d="M75 26V38M75 112V124M26 75H38M112 75H124" stroke="#dfc49b" stroke-width="2"/><text x="75" y="72" text-anchor="middle" font-family="ArchiveMono" font-size="20" fill="#dfc49b">1854</text><text x="75" y="93" text-anchor="middle" font-family="ArchiveMono" font-size="12" fill="#dfc49b">ПАМЯТЬ</text></svg></div>
+<div id="ending" class="clip layer" data-start="32.4" data-duration="2.6" data-track-index="4" data-track-kind="graphics">
+<div id="endTop"><p class="mono">История<br>милосердия</p><p class="mono" style="text-align:right">1854<br>СЕВАСТОПОЛЬ</p></div>
+<div id="endingBand" class="ink burgundy"><p id="endKicker" class="mono">Одна из первых сестёр милосердия России</p><h1 id="endName">ДАША</h1><h2 id="endSurname">СЕВАСТОПОЛЬСКАЯ</h2><div id="endLine"></div><p id="endSub">Ангел милосердия</p></div>
+</div>
+<div id="wipePaper" class="clip" data-start="0" data-duration="35" data-track-index="5" data-track-kind="graphics"></div>
+<div id="wipeInk" class="clip" data-start="0" data-duration="35" data-track-index="6" data-track-kind="graphics"></div>
+<div id="finalFade" class="clip layer" data-start="0" data-duration="35" data-track-index="7" data-track-kind="graphics"></div>
+<audio id="score" class="clip" data-start="0" data-duration="35" data-track-index="8" data-volume="1" src="assets/score.wav"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+// Editorial principles adapted from the official Kinetic Type, Warm Grain and Vignelli examples.
+// All motion is deterministic: explicit endpoints and a single paused timeline.
+function enter(sel,t,d=.5,from={y:45,opacity:0},to={y:0,opacity:1}){tl.fromTo(sel,from,{...to,duration:d,ease:'power3.out',immediateRender:false},t)}
+function leave(sel,t,d=.25,to={opacity:0,y:-30}){tl.to(sel,{...to,duration:d,ease:'power2.in'},t)}
+function wipe(t){for(const [id,delta] of [['#wipePaper',0],['#wipeInk',.06]]){tl.set(id,{xPercent:-100,x:0},t-.22+delta);tl.to(id,{xPercent:0,duration:.20,ease:'power3.in'},t-.22+delta);tl.to(id,{xPercent:100,duration:.36,ease:'power3.out'},t+.02+delta)}}
+// Motion within the actual clips, not still-image pan/zoom.
+for(const [id,t,d,a,b,ox,oy] of [['#s1',0,3.7,1.02,1.08,50,53],['#s2',3.7,3.8,1.05,1.13,52,44],['#s3',7.5,2.9,1.03,1.12,49,53],['#s4',10.4,2,1.65,1.80,56,81],['#s5',12.4,4.1,1.04,1.1,67,55],['#s6',16.5,4.4,1.02,1.08,52,62],['#s7',20.9,1.2,1.60,1.72,58,77],['#s8',22.1,1.3,1.38,1.48,62,70],['#s9',23.4,4.5,1.01,1.10,52,57],['#s10',27.9,4.5,1.01,1.11,53,51],['#s11',32.4,2.6,1.09,1.04,51,43]]){tl.set(id,{transformOrigin:`${ox}% ${oy}%`},0);tl.fromTo(id,{scale:a},{scale:b,duration:d,ease:'sine.inOut',immediateRender:false},t)}
+// Opening date: four individual glyphs rise into the paper composition; panels uncover the city.
+tl.fromTo('#openYear span',{y:90,opacity:0},{y:0,opacity:1,duration:.58,stagger:.07,ease:'power4.out'},.06);
+enter('#openTop .mono',.02,.35,{x:-25,opacity:0},{x:0,opacity:1});enter('#openBottom h1',.18,.55);enter('#openBottom .mono',.42,.42);
+tl.fromTo('#openRule',{scaleX:0},{scaleX:1,duration:.7,ease:'power3.out'},.24);
+tl.to('#openTop',{y:-550,duration:.72,ease:'power3.inOut'},1.53);tl.to('#openBottom',{y:310,duration:.72,ease:'power3.inOut'},1.57);enter('#openTiny',2.08,.42,{x:-45,opacity:0},{x:0,opacity:1});leave('#openTiny',3.42,.22);
+// Chapter 1. Graphic rail and the portrait have different depth and motion.
+tl.fromTo('#portraitRail',{x:-285},{x:0,duration:.34,ease:'power3.out',immediateRender:false},3.7);tl.to('#portraitRail',{x:-290,duration:.6,ease:'power3.inOut'},4.84);
+tl.to('#portraitShade',{opacity:1,duration:.5},4.75);enter('#portraitIntro',5.04,.58);tl.fromTo('#portraitIntro .hairline',{scaleX:0},{scaleX:1,duration:.54,ease:'power2.out',immediateRender:false},5.12);leave('#portraitIntro',7.19,.25);
+// A different visual structure at each decision beat; moving footage stays visible in the paper aperture.
+wipe(7.5);enter('#marketTop .eyebrow',7.68,.3);enter('#marketTop .display',7.79,.45);enter('#marketBottom .big',7.88,.5,{y:65,opacity:0},{y:0,opacity:1});enter('#marketBottom .mono',8.15,.42);enter('#marketCount',8.3,.35);
+tl.fromTo('#marketDetailTop',{y:-360},{y:0,duration:.32,ease:'power3.out',immediateRender:false},10.4);tl.fromTo('#marketDetailBottom',{y:280},{y:0,duration:.36,ease:'power3.out',immediateRender:false},10.4);enter('#marketDetailTop .big',10.49,.46);enter('#marketDetailBottom .display',10.55,.44);
+// Chapter 2. Bespoke illustrated bandage icon is drawn in sync with the real supply preparation.
+wipe(12.4);tl.fromTo('#supplyPaper',{x:-430},{x:0,duration:.52,ease:'power3.out',immediateRender:false},12.4);enter('#supplyTitle',12.8,.58);enter('#supplyLabels',13.05,.55);enter('#supplyNote',13.45,.42);
+for(const p of document.querySelectorAll('#bandageArt path,#bandageArt ellipse,#drawRule')){const len=p.getTotalLength();tl.set(p,{strokeDasharray:`${len} ${len}`,strokeDashoffset:len},0);tl.to(p,{strokeDashoffset:0,duration:.72,ease:'power2.out'},13.15+Array.from(p.parentNode.children).indexOf(p)*.10)}
+tl.to('#supplyPaper',{x:-430,duration:.42,ease:'power3.in'},16.04);leave('#supplyNote',16.05,.35);leave('#supplyEdge',16.05,.35);
+// Chapter 3. Type moves on distinct beats, then yields to the landscape.
+enter('#fieldTitle .eyebrow',16.55,.32);enter('#fieldWord',16.66,.47,{y:110,opacity:0},{y:0,opacity:1});enter('#fieldWords',17.12,.54,{y:64,opacity:0},{y:0,opacity:1});tl.fromTo('#fieldRule',{scaleX:0},{scaleX:1,duration:.5,ease:'power3.out',immediateRender:false},17.35);leave('#fieldTitle',19.03,.5);tl.to('#fieldShade',{opacity:.18,duration:.45},19.0);enter('#fieldFoot',19.25,.4);
+// Kinetic interlude; bold page elements move in opposite directions and cut on the score.
+tl.fromTo('#montTop',{y:-440},{y:0,duration:.25,ease:'power4.out',immediateRender:false},20.9);tl.fromTo('#montBottom',{y:360},{y:0,duration:.28,ease:'power4.out',immediateRender:false},20.9);enter('#montTop .big',21.04,.34,{x:-70,opacity:0},{x:0,opacity:1});enter('#montBottom .display',21.1,.3);
+tl.fromTo('#mont2Top',{x:-1080},{x:0,duration:.26,ease:'power4.out',immediateRender:false},22.1);tl.fromTo('#mont2Bottom',{x:1080},{x:0,duration:.28,ease:'power4.out',immediateRender:false},22.1);enter('#mont2Bottom .big',22.25,.31,{y:50,opacity:0},{y:0,opacity:1});
+// Chapter 4. Recognition: the graphic opening resolves into a calm full shot.
+wipe(23.4);enter('#recognitionTitle .big',23.67,.6,{y:90,opacity:0},{y:0,opacity:1});enter('#recognitionTitle .italic',24.02,.5);tl.fromTo('#recognitionRule',{scaleX:0},{scaleX:1,duration:.65,ease:'power2.out',immediateRender:false},24.12);enter('#recognitionNo',24.15,.4);leave('#recognitionTitle',26.48,.65);tl.to('#recShade',{opacity:.15,duration:.5},26.55);
+// Award scene: gentle focal movement and a restrained engraved seal rather than a static end image.
+enter('#medalTitle',28.05,.5);leave('#medalTitle',29.6,.38);enter('#medalFooter',29.75,.6);tl.fromTo('#medalRule',{scaleX:0},{scaleX:1,duration:.5,ease:'power2.out',immediateRender:false},30.0);tl.fromTo('#medalSeal',{scale:1.35,rotation:-18,opacity:0},{scale:1,rotation:0,opacity:1,duration:.52,ease:'power2.out',immediateRender:false},30.17);
+// Final typographic lockup over the still-moving portrait, warm red archive palette.
+tl.fromTo('#endingBand',{y:850},{y:0,duration:.58,ease:'power3.out',immediateRender:false},32.4);enter('#endTop',32.5,.4);enter('#endKicker',32.72,.35);enter('#endName',32.75,.43,{y:115,opacity:0},{y:0,opacity:1});enter('#endSurname',32.99,.44,{x:-65,opacity:0},{x:0,opacity:1});tl.fromTo('#endLine',{scaleX:0},{scaleX:1,duration:.5,ease:'power2.out',immediateRender:false},33.12);enter('#endSub',33.27,.45);tl.to('#finalFade',{opacity:1,duration:.42,ease:'power2.in'},34.58);
+window.__timelines.main=tl;
+</script>
+</body>
+</html>
