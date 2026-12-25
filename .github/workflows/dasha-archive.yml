@@ -1,0 +1,20 @@
+name: Download archival source images
+on:
+  push:
+    branches: [video-studio/dasha-archive]
+    paths: ['.github/workflows/dasha-archive.yml']
+permissions:
+  contents: read
+jobs:
+  archives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 video-studio/dasha-archive/download.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-archives
+          path: assets/
+          if-no-files-found: error
+          retention-days: 7
