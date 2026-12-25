@@ -1,0 +1,31 @@
+name: Natural Russian narration
+on:
+  push:
+    branches: [video-studio/dasha-voice-natural]
+    paths: ['.github/workflows/natural-voice.yml']
+permissions:
+  contents: read
+jobs:
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU torch and Chatterbox
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install 'git+https://github.com/resemble-ai/chatterbox.git@ab55923c27757c90cfcc407baa57dc25a7d25217'
+      - name: Synthesize Russian narration
+        env:
+          OMP_NUM_THREADS: '4'
+          HF_HUB_DISABLE_XET: '1'
+        run: python video-studio/dasha-voice-natural/chatterbox_voice.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chatterbox-russian-voice
+          path: voice/*.wav
+          retention-days: 1
