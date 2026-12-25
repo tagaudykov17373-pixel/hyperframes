@@ -1,0 +1,106 @@
+name: HyperFrames video smoke test
+on:
+  push:
+    branches:
+      - video-studio/hyperframes-smoke-test
+    paths:
+      - 'video-studio/**'
+      - '.github/workflows/hyperframes-smoke-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libnss3 libgbm1 libasound2t64
+      - name: Install pinned HyperFrames CLI and animation library
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hf-cli" --no-audit --no-fund hyperframes@0.10.71 gsap@3.14.2
+          echo "$RUNNER_TEMP/hf-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          mkdir -p video-studio/smoke-test/assets
+          cp "$RUNNER_TEMP/hf-cli/node_modules/gsap/dist/gsap.min.js" video-studio/smoke-test/assets/
+      - name: Generate original test audio
+        working-directory: video-studio/smoke-test
+        run: |
+          python3 - <<'PY'
+          import math, struct, wave
+          rate = 48000
+          pulses = (0.45, 2.8, 5.4)
+          with wave.open('assets/score.wav','wb') as w:
+              w.setnchannels(1)
+              w.setsampwidth(2)
+              w.setframerate(rate)
+              frames = bytearray()
+              for i in range(8*rate):
+                  t=i/rate
+                  env=min(1,t/.35)*min(1,(8-t)/.8)
+                  x=.10*math.sin(2*math.pi*55*t)+.035*math.sin(2*math.pi*110*t)+.025*math.sin(2*math.pi*164.81*t)
+                  for p in pulses:
+                      dt=t-p
+                      if 0<=dt<.55:
+                          x+=.19*math.exp(-dt*11)*math.sin(2*math.pi*(68*dt+42*(1-math.exp(-dt*18))/18))
+                  frames.extend(struct.pack('<h', int(max(-1,min(1,x*env))*32767)))
+              w.writeframes(frames)
+          PY
+      - name: Diagnose and install browser
+        working-directory: video-studio/smoke-test
+        run: |
+          hyperframes --version
+          hyperframes browser ensure
+          hyperframes doctor --json | tee doctor.json
+      - name: Check composition
+        working-directory: video-studio/smoke-test
+        run: hyperframes check --json | tee check.json
+      - name: Render with HyperFrames
+        working-directory: video-studio/smoke-test
+        run: hyperframes render --fps 30 --quality looks --workers 2 --no-browser-gpu --output rendered.mp4
+      - name: Make Android-compatible MP4 and validate
+        working-directory: video-studio/smoke-test
+        run: |
+          ffmpeg -hide_banner -y -i rendered.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart final.mp4
+          ffprobe -v error -show_streams -show_format -of json final.mp4 > probe.json
+          python3 - <<'PY'
+          import json, os
+          p=json.load(open('probe.json'))
+          v=next(s for s in p['streams'] if s['codec_type']=='video')
+          a=next(s for s in p['streams'] if s['codec_type']=='audio')
+          assert (v['width'],v['height'])==(1080,1920),v
+          assert v['codec_name']=='h264' and v['pix_fmt']=='yuv420p',v
+          assert a['codec_name']=='aac',a
+          assert abs(float(p['format']['duration'])-8)<.15,p
+          assert os.path.getsize('final.mp4')>10000
+          PY
+          ffmpeg -v error -xerror -i final.mp4 -f null -
+          ffmpeg -hide_banner -y -i final.mp4 -vf "fps=1/2,scale=270:480,tile=4x1" -frames:v 1 contact-sheet.jpg
+      - name: Upload video and test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-smoke-test
+          path: |
+            video-studio/smoke-test/final.mp4
+            video-studio/smoke-test/probe.json
+            video-studio/smoke-test/contact-sheet.jpg
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-diagnostics
+          path: |
+            video-studio/smoke-test/doctor.json
+            video-studio/smoke-test/check.json
+          if-no-files-found: ignore
+          retention-days: 7
