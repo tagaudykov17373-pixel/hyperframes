@@ -1,0 +1,29 @@
+name: Stronger than war - original Russian voice
+on:
+  push:
+    branches: [video-studio/stronger-than-war]
+    paths: ['.github/workflows/stronger-than-war-voice.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install 'git+https://github.com/resemble-ai/chatterbox.git@ab55923c27757c90cfcc407baa57dc25a7d25217'
+      - run: python video-studio/stronger-than-war/voice.py
+        env:
+          OMP_NUM_THREADS: '4'
+          HF_HUB_DISABLE_XET: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stronger-war-voice
+          path: narration/
+          if-no-files-found: error
+          retention-days: 7
