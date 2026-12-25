@@ -18,13 +18,23 @@ jobs:
         with:
           node-version: '22.19.0'
       - run: |
-          mkdir -p "$RUNNER_TEMP/hf"
-          npm install --prefix "$RUNNER_TEMP/hf" --no-audit --no-fund hyperframes@0.10.71 gsap@3.14.2
-          "$RUNNER_TEMP/hf/node_modules/.bin/hyperframes" --version
-          tar -czf "$RUNNER_TEMP/hyperframes-linux.tar.gz" -C "$RUNNER_TEMP" hf
+          cp "$(command -v node)" "$RUNNER_TEMP/node"
+          gzip "$RUNNER_TEMP/node"
       - uses: actions/upload-artifact@v4
         with:
-          name: hyperframes-linux-portable
-          path: ${{ runner.temp }}/hyperframes-linux.tar.gz
+          name: node-linux-22-19
+          path: ${{ runner.temp }}/node.gz
+          compression-level: 0
+          retention-days: 1
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/hf" --no-audit --no-fund hyperframes@0.10.71
+          "$RUNNER_TEMP/hf/node_modules/.bin/hyperframes" browser ensure
+          BROWSER=$("$RUNNER_TEMP/hf/node_modules/.bin/hyperframes" browser path)
+          test -x "$BROWSER"
+          tar -czf "$RUNNER_TEMP/chrome-linux.tar.gz" -C "$(dirname "$BROWSER")" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome-headless-portable
+          path: ${{ runner.temp }}/chrome-linux.tar.gz
           compression-level: 0
           retention-days: 1
